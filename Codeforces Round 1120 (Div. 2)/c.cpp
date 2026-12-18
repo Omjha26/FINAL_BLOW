@@ -123,17 +123,23 @@ ll inverse(ll x){
 void solve(){
     cn;
     scan;
-    set<int> s;
-
+    vector<bool> v(n  , true);
+    int cnt = n;
+    if(a[0] == 0){
+        v[0] = false;
+    }
     for(int i = 0 ; i < n ; i++){
-        int j = i + 1;
-        for(int k = 0 ; k < a[i] ; k++){
-            s.insert(j * k);
+        if(a[i] == 1){
+            v[i+1] = false;
+            cnt--;
         }
     }
-
-    for(int x : s){
-        cout<<x<<" ";
+    cout<<cnt<<endl;
+    for(int i = 0 ; i < n ;i++){
+        if(v[i]){
+            cnt--;
+            cout<<i<<" ";
+        }
     }
     cout<<endl;
 }
